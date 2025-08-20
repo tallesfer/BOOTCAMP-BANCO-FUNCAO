@@ -5,6 +5,7 @@ menu = """
 [1] Depositar
 [2] Sacar
 [3] Extrato
+[4] Cadastrar Usuario
 [0] Sair
 
 => """
@@ -13,6 +14,7 @@ saldo = 0
 extrato = ""
 numero_saques = 0
 LIMITE_SAQUES = 3
+usuario = []
 
 def depositos(saldo,extrato, /):
     
@@ -63,6 +65,31 @@ def extratos(saldo,/,*,extrato):
     print(f"\nSaldo: R$ {saldo:.2f}")
     return saldo, extrato
 
+def cadastro_usuario(usuario):
+
+    nome = input("Digite Seu nome completo: ").strip()
+    data_nascimento = int(input("Digite sua data de nascimento (DD/MM/AAAA): ").strip())
+
+    cpf = int(input("Digite o CPF (APENAS NÚMEROS): ").strip())
+
+    for c in usuario:
+        if c['cpf'] == cpf:
+            print("CPF já cadastrado! Não foi possivel cadastrar novamente.")
+            return usuario
+    
+    logradouro = input("Digite seu endereço (logradouro,n° - bairro - cidade/estado): ").strip()
+
+    usuarios = {
+        "nome": nome,
+        "data_nascimento": data_nascimento,
+        "cpf": cpf,
+        "endereco": logradouro
+    }
+
+    usuario.append(usuarios)
+    print(f"Usuario {nome} cadastrado com sucesso!")
+    return usuario
+
 while True:
 
     opcao = input(menu)
@@ -79,6 +106,8 @@ while True:
 
         saldo , extrato = extratos(saldo, extrato=extrato)
 
+    elif opcao == "4":  # criar usuário
+        usuario = cadastro_usuario(usuario)
 
     elif opcao == "0":
         print('obrigado por usar nosso sistema!')
