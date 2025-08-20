@@ -68,7 +68,7 @@ def extratos(saldo,/,*,extrato):
 def cadastro_usuario(usuario):
 
     nome = input("Digite Seu nome completo: ").strip()
-    data_nascimento = int(input("Digite sua data de nascimento (DD/MM/AAAA): ").strip())
+    data_nascimento = input("Digite sua data de nascimento (DD/MM/AAAA): ").strip()
 
     cpf = int(input("Digite o CPF (APENAS NÚMEROS): ").strip())
 
@@ -108,6 +108,7 @@ while True:
 
     elif opcao == "4":  # criar usuário
         usuario = cadastro_usuario(usuario)
+    
 
     elif opcao == "0":
         print('obrigado por usar nosso sistema!')
