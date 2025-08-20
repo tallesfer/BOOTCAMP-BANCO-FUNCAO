@@ -28,9 +28,7 @@ def depositos(saldo,extrato, /):
 
     return saldo , extrato
 
-
 def saques(*,saldo,numero_saques,extrato,LIMITE_SAQUES):
-    
 
     if numero_saques < LIMITE_SAQUES:
 
@@ -59,7 +57,11 @@ def saques(*,saldo,numero_saques,extrato,LIMITE_SAQUES):
 
     return saldo, extrato, numero_saques
 
+def extratos(saldo,/,*,extrato):
 
+    print("Não foram realizadas movimentações." if not extrato else extrato)
+    print(f"\nSaldo: R$ {saldo:.2f}")
+    return saldo, extrato
 
 while True:
 
@@ -75,9 +77,8 @@ while True:
                       
     elif opcao == "3":
 
-        print("Não foram realizadas movimentações." if not extrato else extrato)
-        print(f"\nSaldo: R$ {saldo:.2f}")
-       
+        saldo , extrato = extratos(saldo, extrato=extrato)
+
 
     elif opcao == "0":
         print('obrigado por usar nosso sistema!')
