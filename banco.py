@@ -1,20 +1,15 @@
 from time import sleep
 
-menu = """
+def menu():
+    menu = """
 
-[1] Depositar
-[2] Sacar
-[3] Extrato
-[4] Cadastrar Usuario
-[0] Sair
-
-=> """
-
-saldo = 0
-extrato = ""
-numero_saques = 0
-LIMITE_SAQUES = 3
-usuario = []
+    [1] Depositar
+    [2] Sacar
+    [3] Extrato
+    [4] Cadastrar Usuario
+    [0] Sair
+    => """
+    return input(menu)
 
 def depositos(saldo,extrato, /):
     
@@ -90,29 +85,39 @@ def cadastro_usuario(usuario):
     print(f"Usuario {nome} cadastrado com sucesso!")
     return usuario
 
-while True:
+def main():
 
-    opcao = input(menu)
+    saldo = 0
+    extrato = ""
+    numero_saques = 0
+    LIMITE_SAQUES = 3
+    usuario = []
 
-    if opcao == "1":  #OPERAÇÃO DE DEPOSITO
-        
-        saldo , extrato = depositos(saldo, extrato)
+    while True:
 
-    elif opcao == "2":  #OPERAÇÃO DE SAQUE!
+        opcao = menu()
+
+        if opcao == "1":  #OPERAÇÃO DE DEPOSITO
             
-        saldo , extrato , numero_saques = saques(saldo= saldo, numero_saques= numero_saques, extrato=extrato, LIMITE_SAQUES= LIMITE_SAQUES)
-                      
-    elif opcao == "3":
+            saldo , extrato = depositos(saldo, extrato)
 
-        saldo , extrato = extratos(saldo, extrato=extrato)
+        elif opcao == "2":  #OPERAÇÃO DE SAQUE!
+                
+            saldo , extrato , numero_saques = saques(saldo= saldo, numero_saques= numero_saques, extrato=extrato, LIMITE_SAQUES= LIMITE_SAQUES)
+                        
+        elif opcao == "3":
 
-    elif opcao == "4":  # criar usuário
-        usuario = cadastro_usuario(usuario)
-    
+            saldo , extrato = extratos(saldo, extrato=extrato)
 
-    elif opcao == "0":
-        print('obrigado por usar nosso sistema!')
-        break
+        elif opcao == "4":  # criar usuário
+            usuario = cadastro_usuario(usuario)
+        
 
-    else:
-        print("A opção escolhida é invalida, selecione novamente uma opção")
+        elif opcao == "0":
+            print('obrigado por usar nosso sistema!')
+            break
+
+        else:
+            print("A opção escolhida é invalida, selecione novamente uma opção")
+
+main()
