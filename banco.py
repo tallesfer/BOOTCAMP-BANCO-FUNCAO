@@ -7,6 +7,7 @@ def menu():
     [2] Sacar
     [3] Extrato
     [4] Cadastrar Usuario
+    [5] Criar Conta
     [0] Sair
     => """
     return input(menu)
