@@ -9,11 +9,10 @@ menu = """
 
 => """
 
-limite = 500
+saldo = 0
+extrato = ""
 numero_saques = 0
 LIMITE_SAQUES = 3
-
-
 
 def depositos(saldo,extrato, /):
     
@@ -30,11 +29,8 @@ def depositos(saldo,extrato, /):
     return saldo , extrato
 
 
-def saques():
-    global saldo
-    global numero_saques
-    global extrato
-    global LIMITE_SAQUES
+def saques(*,saldo,numero_saques,extrato,LIMITE_SAQUES):
+    
 
     if numero_saques < LIMITE_SAQUES:
 
@@ -56,8 +52,12 @@ def saques():
          
         else:
             print(f"seu saldo total é de R$ {saldo:.2f} e não foi possível fazer o saque no valor de R$ {saque:.2f}")
+        
+    
     else:
         print("você excedeu o numero de operações diarias!")
+
+    return saldo, extrato, numero_saques
 
 
 
@@ -67,11 +67,11 @@ while True:
 
     if opcao == "1":  #OPERAÇÃO DE DEPOSITO
         
-        saldo , extrato = depositos(0, "")
+        saldo , extrato = depositos(saldo, extrato)
 
     elif opcao == "2":  #OPERAÇÃO DE SAQUE!
             
-        saques()
+        saldo , extrato , numero_saques = saques(saldo= saldo, numero_saques= numero_saques, extrato=extrato, LIMITE_SAQUES= LIMITE_SAQUES)
                       
     elif opcao == "3":
 
