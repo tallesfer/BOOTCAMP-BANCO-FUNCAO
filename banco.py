@@ -11,7 +11,7 @@ def menu():
     [0] Sair
     => """
     return input(menu)
-
+ 
 def depositos(saldo,extrato, /):
     
     deposito = float(input('Digite o valor a ser depositado: '))
